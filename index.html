@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мой родной край — Тамбов и Сочи | Яковлева Софья, 3 «В» класс</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Hidden SVG symbols for decorative watercolor leaves -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="leaf-branch">
+        <path d="M118,8 C85,18 58,42 36,78" fill="none" stroke="#4f7f3c" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M96,15 C84,-2 60,2 56,18 C72,26 88,24 96,15 Z" fill="#6aa84f" opacity="0.88"/>
+        <path d="M74,30 C92,26 108,42 104,58 C86,58 74,46 74,30 Z" fill="#7cb959" opacity="0.85"/>
+        <path d="M62,42 C46,28 24,34 22,50 C38,56 54,54 62,42 Z" fill="#5b9644" opacity="0.85"/>
+        <path d="M48,58 C64,58 76,74 70,90 C54,86 44,74 48,58 Z" fill="#89c462" opacity="0.82"/>
+        <path d="M36,76 C22,68 6,78 10,94 C26,96 36,88 36,76 Z" fill="#63a148" opacity="0.85"/>
+        <circle cx="88" cy="14" r="3" fill="#e8b84b" opacity="0.8"/>
+        <circle cx="52" cy="54" r="2.5" fill="#e8b84b" opacity="0.75"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Hidden file input for Sofia's photos -->
+  <input type="file" id="photoInput" accept="image/*" hidden />
+
+  <!-- ==================== TOOLBAR ==================== -->
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <span style="font-size: 26px;">🌿</span>
+      <div>
+        <div class="toolbar-title">Мой родной край — Тамбов и Сочи</div>
+        <div class="toolbar-sub">Краеведческая книга · Яковлева Софья, 3 «В» класс, СОШ №12 г. Сочи</div>
+      </div>
+    </div>
+
+    <div class="toolbar-controls">
+      <div class="mode-group" role="group" aria-label="Режим просмотра">
+        <button class="btn active" data-mode="spread" title="Как раскрытая книга">📖 Разворот</button>
+        <button class="btn" data-mode="single" title="По одной странице">📄 1 страница</button>
+        <button class="btn" data-mode="grid" title="Все 16 страниц сразу">🗂 Все 16</button>
+      </div>
+
+      <button class="btn btn-sea" id="btnResetPhotos" title="Вернуть встроенные иллюстрации Софьи">🔄 Стандартные фото</button>
+      <button class="btn btn-primary" id="btnPrint">🖨️ Печать / PDF</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN STAGE ==================== -->
+  <main class="stage">
+    <nav class="book-nav" id="bookNav">
+      <button class="nav-arrow" id="btnPrev" aria-label="Предыдущая страница">‹</button>
+      <div class="page-indicator" id="pageIndicator">Обложка (стр. 1 из 16)</div>
+      <button class="nav-arrow" id="btnNext" aria-label="Следующая страница">›</button>
+    </nav>
+
+    <div class="hint-bar" id="hintBar">
+      💡 Листай стрелками ← → · Нажимай на растения, животных и природу, чтобы узнать факты от Софьи · Кликай на фоторамки, чтобы вставить фото Софьи!
+    </div>
+
+    <div class="book-container mode-spread" id="bookContainer">
+      <div class="book-pages" id="bookPages">
+
+        <!-- ==================== PAGE 1: COVER ==================== -->
+        <section class="book-page page-cover" data-page="1">
+          <img class="cover-bg" src="images/cover-bg.jpg" alt="Солнечный луг и горы" />
+          <div class="cover-overlay"></div>
+          <svg class="leaf-deco leaf-tl" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+
+          <div class="cover-content">
+            <div class="cover-badge">Окружающий мир<br>3 класс</div>
+            <div class="cover-subtitle-top">Мой родной край —</div>
+            <h1 class="cover-main-title">Тамбов и Сочи</h1>
+            <div class="cover-tagline">Две родины в моей истории</div>
+
+            <div class="cover-bottom-row">
+              <div class="sofia-frame cover-frame has-photo" data-slot="cover" data-default="images/sofia-cover.jpg" title="Нажми, чтобы заменить на своё фото Софьи">
+                <div class="sofia-frame-inner">
+                  <img class="user-photo" src="images/sofia-cover.jpg" alt="Софья — обложка" style="object-position: 65% center;" />
+                  <div class="frame-placeholder">
+                    <span class="frame-placeholder-icon">📷</span>
+                    <span class="frame-placeholder-text">Нажми, чтобы<br>вставить фото<br>Софьи</span>
+                  </div>
+                </div>
+                <div class="sofia-frame-caption">Софья 🌿</div>
+              </div>
+
+              <div class="author-card">
+                <div class="author-card-small">Моя краеведческая книга</div>
+                <div class="author-card-name">Яковлева Софья</div>
+                <div class="author-card-school">ученица 3 «В» класса<br>СОШ №12<br>г. Сочи</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PAGE 2: WELCOME ==================== -->
+        <section class="book-page" data-page="2">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <svg class="leaf-deco leaf-bl" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <h2 class="page-title" style="font-size: 38px;">Привет!</h2>
+
+            <div class="welcome-grid">
+              <div>
+                <p class="story-text">Меня зовут <strong>Яковлева Софья</strong>. Я учусь в 3 «В» классе школы №12 города Сочи.</p>
+                <p class="story-text">У меня особенная история: мой родной край — <strong>город Тамбов</strong>, а сейчас я живу в солнечном <strong>Сочи</strong>.</p>
+                <p class="story-text">В этой книге я приглашаю тебя в путешествие по обоим местам! Мы узнаем, какие там растут деревья и цветы, какие животные живут в лесах, горах и море, и сравним природу Тамбова и Сочи.</p>
+
+                <div class="sofia-frame welcome-frame has-photo" data-slot="welcome" data-default="images/sofia-welcome.jpg" title="Нажми, чтобы заменить на своё фото Софьи" style="margin-top: 10px;">
+                  <div class="sofia-frame-inner">
+                    <img class="user-photo" src="images/sofia-welcome.jpg" alt="Софья приветствует читателя" />
+                    <div class="frame-placeholder">
+                      <span class="frame-placeholder-icon">🌸</span>
+                      <span class="frame-placeholder-text">Портрет Софьи<br>(кликни для фото)</span>
+                    </div>
+                  </div>
+                  <div class="sofia-frame-caption">Привет, читатель! ♥</div>
+                </div>
+              </div>
+
+              <div class="welcome-polaroids">
+                <div class="polaroid">
+                  <img src="images/tambov-landmark.jpg" alt="Тамбов" />
+                  <div class="polaroid-label">Тамбов</div>
+                </div>
+                <div class="polaroid">
+                  <img src="images/sochi-sea.jpg" alt="Сочи" />
+                  <div class="polaroid-label">Сочи</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="page-num">2</div>
+        </section>
+
+        <!-- ==================== PAGE 3: TABLE OF CONTENTS ==================== -->
+        <section class="book-page" data-page="3">
+          <svg class="leaf-deco leaf-tl" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <h2 class="page-title" style="text-align:center; font-size: 36px; margin-top: 4px;">Оглавление</h2>
+            <p class="page-lead" style="text-align:center; font-size: 11.5px; color: var(--ink-soft);">Нажми на любую главу, чтобы сразу перейти к ней</p>
+
+            <ul class="toc-list">
+              <li class="toc-item" data-goto="4"><span class="toc-num">1.</span><span>Моя история</span><span class="toc-dots"></span><span class="toc-page">4</span></li>
+              <li class="toc-item" data-goto="5"><span class="toc-num">2.</span><span>Мой родной край — Тамбов</span><span class="toc-dots"></span><span class="toc-page">5</span></li>
+              <li class="toc-item" data-goto="6"><span class="toc-num">3.</span><span>Природа Тамбовской области</span><span class="toc-dots"></span><span class="toc-page">6</span></li>
+              <li class="toc-item" data-goto="7"><span class="toc-num">4.</span><span>Растения и деревья Тамбова</span><span class="toc-dots"></span><span class="toc-page">7</span></li>
+              <li class="toc-item" data-goto="8"><span class="toc-num">5.</span><span>Животные Тамбовского края</span><span class="toc-dots"></span><span class="toc-page">8</span></li>
+              <li class="toc-item" data-goto="9"><span class="toc-num">6.</span><span>Мой новый дом — Сочи</span><span class="toc-dots"></span><span class="toc-page">9</span></li>
+              <li class="toc-item" data-goto="10"><span class="toc-num">7.</span><span>Природа Сочи</span><span class="toc-dots"></span><span class="toc-page">10</span></li>
+              <li class="toc-item" data-goto="11"><span class="toc-num">8.</span><span>Растения и деревья Сочи</span><span class="toc-dots"></span><span class="toc-page">11</span></li>
+              <li class="toc-item" data-goto="12"><span class="toc-num">9.</span><span>Животные Сочи</span><span class="toc-dots"></span><span class="toc-page">12</span></li>
+              <li class="toc-item" data-goto="13"><span class="toc-num">10.</span><span>Тамбов и Сочи: общее и разница</span><span class="toc-dots"></span><span class="toc-page">13</span></li>
+              <li class="toc-item" data-goto="14"><span class="toc-num">11.</span><span>Интересные факты</span><span class="toc-dots"></span><span class="toc-page">14</span></li>
+              <li class="toc-item" data-goto="15"><span class="toc-num">12.</span><span>Проверь себя</span><span class="toc-dots"></span><span class="toc-page">15</span></li>
+              <li class="toc-item" data-goto="16"><span class="toc-num">13.</span><span>Что я запомнила</span><span class="toc-dots"></span><span class="toc-page">16</span></li>
+            </ul>
+          </div>
+          <div class="page-num">3</div>
+        </section>
+
+        <!-- ==================== PAGE 4: CHAPTER 1 — MY STORY ==================== -->
+        <section class="book-page" data-page="4">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill">Глава 1</span>
+            <h2 class="page-title">Моя история</h2>
+
+            <div class="story-layout">
+              <div>
+                <p class="story-text">Я родилась и провела свои первые годы в уютном и зелёном городе <strong>Тамбове</strong>. Там живут мои любимые бабушка и дедушка. Я помню тихие прогулки по набережной реки Цны, запах свежих яблок и цветущие луга.</p>
+                <p class="story-text">А потом наша семья переехала в <strong>Сочи</strong> — тёплый южный город у Чёрного моря. Здесь меня сразу удивили высокие пальмы, Кавказские горы и шум морских волн.</p>
+                <p class="story-text">В моём сердце живут <strong>две родины</strong>: Тамбов — где мои корни, и Сочи — где мой дом сейчас!</p>
+              </div>
+
+              <div class="sofia-frame story-frame has-photo" data-slot="story" data-default="images/sofia-story.jpg" title="Нажми, чтобы заменить на своё фото Софьи">
+                <div class="sofia-frame-inner">
+                  <img class="user-photo" src="images/sofia-story.jpg" alt="Софья в путешествии" style="object-position: center top;" />
+                  <div class="frame-placeholder">
+                    <span class="frame-placeholder-icon">📸</span>
+                    <span class="frame-placeholder-text">Любимое фото Софьи</span>
+                  </div>
+                </div>
+                <div class="sofia-frame-caption">Две родины ☀️</div>
+              </div>
+            </div>
+
+            <div class="note-box" style="margin-top: 0; margin-bottom: 10px;">
+              <strong>💚 Мечта Софьи:</strong> Показать одноклассникам из Сочи, какой красивый и уютный мой родной Тамбов, а бабушке в Тамбове — привезти камушки с Чёрного моря!
+            </div>
+
+            <div class="route-card">
+              <div class="route-city"><span>🌾</span><span>Тамбов</span></div>
+              <div class="route-line">≈ 1 300 км на юг 🚂</div>
+              <div class="route-city sochi"><span>🌴</span><span>Сочи</span></div>
+            </div>
+          </div>
+          <div class="page-num">4</div>
+        </section>
+
+        <!-- ==================== PAGE 5: CHAPTER 2 — TAMBOV ==================== -->
+        <section class="book-page" data-page="5">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill">Глава 2</span>
+            <h2 class="page-title">Мой родной край — Тамбов</h2>
+
+            <p class="story-text"><strong>Тамбов</strong> — красивый, светлый и старинный город в самом сердце России (он основан в 1636 году!). Город стоит на широкой равнине, на живописном берегу реки Цны, окружённый лесами, полями и садами.</p>
+
+            <div class="hero-photo-box">
+              <img src="images/tambov-landmark.jpg" alt="Спасо-Преображенский собор в Тамбове" />
+              <div class="photo-caption-pill">⛪ Спасо-Преображенский собор, г. Тамбов</div>
+            </div>
+
+            <p class="story-text">В Тамбове хорошо видны все четыре времени года: снежная морозная зима, цветущая весна, солнечное лето и золотая осень, когда листья шуршат под ногами.</p>
+
+            <div class="note-box">
+              <strong>📍 Заметка Софьи:</strong> Тамбовская область — один из самых чистых и зелёных краёв России! Когда мы приезжаем к бабушке, воздух там пахнет травами, хвоей и спелой земляникой.
+            </div>
+          </div>
+          <div class="page-num">5</div>
+        </section>
+
+        <!-- ==================== PAGE 6: CHAPTER 3 — TAMBOV NATURE ==================== -->
+        <section class="book-page" data-page="6">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill">Глава 3</span>
+            <h2 class="page-title">Природа Тамбовской области</h2>
+            <p class="page-lead">Природа моего родного края спокойная, просторная и очень разнообразная. Нажми на кружочки, чтобы узнать больше!</p>
+
+            <div class="medallions-grid">
+              <div class="medallion-card" data-fact="tambov-forest">
+                <img class="medallion-img" src="images/tambov-forest.jpg" alt="Леса Тамбова" />
+                <div class="medallion-title">Леса</div>
+                <p class="medallion-desc">сосновые, берёзовые и дубовые рощи</p>
+              </div>
+
+              <div class="medallion-card" data-fact="tambov-meadow">
+                <img class="medallion-img" src="images/tambov-meadow.jpg" alt="Луга Тамбова" />
+                <div class="medallion-title">Луга</div>
+                <p class="medallion-desc">с яркими полевыми цветами и травами</p>
+              </div>
+
+              <div class="medallion-card" data-fact="tambov-river">
+                <img class="medallion-img" src="images/tambov-river.jpg" alt="Река Цна" />
+                <div class="medallion-title">Реки</div>
+                <p class="medallion-desc">Цна, Ворона, Лесной Тамбов</p>
+              </div>
+
+              <div class="medallion-card" data-fact="tambov-field">
+                <img class="medallion-img" src="images/tambov-field.jpg" alt="Поля Тамбова" />
+                <div class="medallion-title">Поля</div>
+                <p class="medallion-desc">золотые просторы с пшеницей</p>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <strong>🌾 Почему поля такие богатые?</strong> На Тамбовщине очень плодородная земля — <em>чернозём</em>! Поэтому здесь растут и густые леса, и богатые урожаи зерна.
+            </div>
+          </div>
+          <div class="page-num">6</div>
+        </section>
+
+        <!-- ==================== PAGE 7: CHAPTER 4 — TAMBOV PLANTS ==================== -->
+        <section class="book-page" data-page="7">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill">Глава 4</span>
+            <h2 class="page-title">Растения и деревья Тамбова</h2>
+            <p class="page-lead">В Тамбовском крае растут родные и любимые с детства деревья и полевые цветы:</p>
+
+            <div class="plants-grid-4">
+              <div class="plant-card" data-fact="birch">
+                <img src="images/plant-birch.jpg" alt="Берёза" />
+                <div class="plant-name">Берёза</div>
+                <div class="plant-desc">Символ русской природы с белой корой.</div>
+              </div>
+              <div class="plant-card" data-fact="oak">
+                <img src="images/plant-oak.jpg" alt="Дуб" />
+                <div class="plant-name">Дуб</div>
+                <div class="plant-desc">Могучее дерево, живёт сотни лет.</div>
+              </div>
+              <div class="plant-card" data-fact="pine">
+                <img src="images/plant-pine.jpg" alt="Сосна" />
+                <div class="plant-name">Сосна</div>
+                <div class="plant-desc">Очищает воздух и пахнет хвоей.</div>
+              </div>
+              <div class="plant-card" data-fact="rowan">
+                <img src="images/plant-rowan.jpg" alt="Рябина" />
+                <div class="plant-name">Рябина</div>
+                <div class="plant-desc">Яркие ягоды кормят птиц зимой.</div>
+              </div>
+            </div>
+
+            <div class="flowers-banner" data-fact="tambov-flowers">
+              <img src="images/tambov-flowers.jpg" alt="Васильки и полевые цветы" />
+              <div class="flowers-banner-text">
+                <strong>🌼 Полевые цветы:</strong> на лугах Тамбовщины цветут белые <strong>ромашки</strong>, синие <strong>васильки</strong>, душистый <strong>клевер</strong>, жёлтые <strong>одуванчики</strong> и колокольчики!
+              </div>
+            </div>
+          </div>
+          <div class="page-num">7</div>
+        </section>
+
+        <!-- ==================== PAGE 8: CHAPTER 5 — TAMBOV ANIMALS ==================== -->
+        <section class="book-page" data-page="8">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill">Глава 5</span>
+            <h2 class="page-title">Животные Тамбовского края</h2>
+            <p class="page-lead">В лесах, на лугах и у рек Тамбовской области живёт много удивительных зверей:</p>
+
+            <div class="animals-grid">
+              <div class="animal-card" data-fact="roe">
+                <img src="images/animal-roe.jpg" alt="Косуля" />
+                <div class="animal-name">Косуля</div>
+                <div class="animal-tag">грациозный олень</div>
+              </div>
+              <div class="animal-card" data-fact="fox">
+                <img src="images/animal-fox.jpg" alt="Лисица" />
+                <div class="animal-name">Лисица</div>
+                <div class="animal-tag">рыжая хищница</div>
+              </div>
+              <div class="animal-card" data-fact="hare">
+                <img src="images/animal-hare.jpg" alt="Заяц-русак" />
+                <div class="animal-name">Заяц</div>
+                <div class="animal-tag">быстрый бегун</div>
+              </div>
+              <div class="animal-card" data-fact="beaver">
+                <img src="images/animal-beaver.jpg" alt="Бобр" />
+                <div class="animal-name">Бобр</div>
+                <div class="animal-tag">речной строитель</div>
+              </div>
+              <div class="animal-card" data-fact="hedgehog">
+                <img src="images/animal-hedgehog.jpg" alt="Ёж" />
+                <div class="animal-name">Ёж</div>
+                <div class="animal-tag">лесной защитник</div>
+              </div>
+              <div class="animal-card" data-fact="badger">
+                <img src="images/animal-badger.jpg" alt="Барсук" />
+                <div class="animal-name">Барсук</div>
+                <div class="animal-tag">хозяин глубоких нор</div>
+              </div>
+            </div>
+
+            <p class="story-text" style="font-size: 11.8px; margin-top: 2px;">А в небе над полями и реками поют соловьи, кружат аисты, а зимой в парки прилетают красногрудые снегири!</p>
+            <div class="tap-hint">👆 Нажми на любое животное, чтобы прочитать рассказ Софьи</div>
+          </div>
+          <div class="page-num">8</div>
+        </section>
+
+        <!-- ==================== PAGE 9: CHAPTER 6 — SOCHI ==================== -->
+        <section class="book-page" data-page="9">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill sea">Глава 6</span>
+            <h2 class="page-title sea">Мой новый дом — Сочи</h2>
+
+            <p class="story-text"><strong>Сочи</strong> — прекрасный город на самом юге России, раскинувшийся вдоль побережья тёплого <strong>Чёрного моря</strong>. С другой стороны его бережно укрывают от холодных ветров высокие <strong>Кавказские горы</strong>.</p>
+
+            <div class="hero-photo-box">
+              <img src="images/sochi-sea.jpg" alt="Сочи, Чёрное море и набережная" />
+              <div class="photo-caption-pill">⚓ Набережная и Чёрное море, г. Сочи</div>
+            </div>
+
+            <p class="story-text">Здесь я хожу в свою школу №12, гуляю с друзьями по солнечным аллеям и любуюсь красивыми закатами над морем.</p>
+
+            <div class="note-box sea">
+              <strong>☀️ Заметка Софьи:</strong> В Сочи мягкий и тёплый климат. Даже зимой здесь почти не бывает морозов, зеленеют пальмы, а за настоящим снегом мы ездим высоко в горы!
+            </div>
+          </div>
+          <div class="page-num">9</div>
+        </section>
+
+        <!-- ==================== PAGE 10: CHAPTER 7 — SOCHI NATURE ==================== -->
+        <section class="book-page" data-page="10">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill sea">Глава 7</span>
+            <h2 class="page-title sea">Природа Сочи</h2>
+            <p class="page-lead">Природа Сочи необыкновенная: здесь в одном городе встретились море, горы и настоящие субтропики!</p>
+
+            <div class="medallions-grid">
+              <div class="medallion-card" data-fact="sochi-mountains">
+                <img class="medallion-img" src="images/sochi-mountains.jpg" alt="Кавказские горы" />
+                <div class="medallion-title sea">Горы</div>
+                <p class="medallion-desc">величественные Кавказские вершины</p>
+              </div>
+
+              <div class="medallion-card" data-fact="sochi-sea">
+                <img class="medallion-img" src="images/sochi-sea.jpg" alt="Чёрное море" />
+                <div class="medallion-title sea">Море</div>
+                <p class="medallion-desc">тёплое и синее Чёрное море</p>
+              </div>
+
+              <div class="medallion-card" data-fact="sochi-waterfall">
+                <img class="medallion-img" src="images/sochi-waterfall.jpg" alt="Водопады Сочи" />
+                <div class="medallion-title sea">Водопады</div>
+                <p class="medallion-desc">звонкие водопады и горные реки</p>
+              </div>
+
+              <div class="medallion-card" data-fact="sochi-subtropics">
+                <img class="medallion-img" src="images/sochi-subtropics.jpg" alt="Субтропические леса" />
+                <div class="medallion-title sea">Субтропики</div>
+                <p class="medallion-desc">влажные вечнозелёные леса</p>
+              </div>
+            </div>
+
+            <div class="note-box sea">
+              <strong>🏔️ Удивительно!</strong> В Сочи можно утром гулять у тёплого моря в лёгкой куртке, а уже через час оказаться в горах среди облаков и снега!
+            </div>
+          </div>
+          <div class="page-num">10</div>
+        </section>
+
+        <!-- ==================== PAGE 11: CHAPTER 8 — SOCHI PLANTS ==================== -->
+        <section class="book-page" data-page="11">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill sea">Глава 8</span>
+            <h2 class="page-title sea">Растения и деревья Сочи</h2>
+            <p class="page-lead">В Сочи растут удивительные теплолюбивые деревья и ароматные южные цветы, которые остаются зелёными круглый год:</p>
+
+            <div class="plants-grid-3">
+              <div class="plant-card" data-fact="palm">
+                <img src="images/plant-palm.jpg" alt="Пальма" />
+                <div class="plant-name">Пальма</div>
+                <div class="plant-desc">Символ юга. Любит солнце и морской бриз.</div>
+              </div>
+              <div class="plant-card" data-fact="magnolia">
+                <img src="images/plant-magnolia.jpg" alt="Магнолия" />
+                <div class="plant-name">Магнолия</div>
+                <div class="plant-desc">Крупные белые цветы с чудесным ароматом.</div>
+              </div>
+              <div class="plant-card" data-fact="laurel">
+                <img src="images/plant-laurel.jpg" alt="Лавр" />
+                <div class="plant-name">Лавр</div>
+                <div class="plant-desc">Душистые листья используют в кулинарии.</div>
+              </div>
+            </div>
+
+            <div class="flowers-banner" data-fact="sochi-flowers">
+              <img src="images/sochi-flowers.jpg" alt="Олеандр в Сочи" />
+              <div class="flowers-banner-text">
+                <strong>🌺 Южные цветы и деревья:</strong> на улицах Сочи растут стройные <strong>кипарисы</strong>, душистые <strong>эвкалипты</strong>, рощи <strong>бамбука</strong>, а весной и летом пышно цветут <strong>олеандр</strong>, <strong>гибискус</strong> и жёлтая <strong>мимоза</strong>!
+              </div>
+            </div>
+
+            <div class="tap-hint" style="margin-top: 8px;">👆 Кликни на растение или цветы — узнай секрет от Софьи</div>
+          </div>
+          <div class="page-num">11</div>
+        </section>
+
+        <!-- ==================== PAGE 12: CHAPTER 9 — SOCHI ANIMALS ==================== -->
+        <section class="book-page" data-page="12">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill sea">Глава 9</span>
+            <h2 class="page-title sea">Животные Сочи</h2>
+            <p class="page-lead">В высоких горах, тенистых лесах и тёплом Чёрном море обитают самые разные животные:</p>
+
+            <div class="animals-grid">
+              <div class="animal-card" data-fact="tur">
+                <img src="images/animal-tur.jpg" alt="Кавказский тур" />
+                <div class="animal-name">Кавказский тур</div>
+                <div class="animal-tag">горный скалолаз</div>
+              </div>
+              <div class="animal-card" data-fact="raccoon">
+                <img src="images/animal-raccoon.jpg" alt="Енот" />
+                <div class="animal-name">Енот</div>
+                <div class="animal-tag">ловкий полоскун</div>
+              </div>
+              <div class="animal-card" data-fact="marten">
+                <img src="images/animal-marten.jpg" alt="Куница" />
+                <div class="animal-name">Куница</div>
+                <div class="animal-tag">лесная акробатка</div>
+              </div>
+              <div class="animal-card" data-fact="dolphin">
+                <img src="images/animal-dolphin.jpg" alt="Дельфин" />
+                <div class="animal-name">Дельфин</div>
+                <div class="animal-tag">в Чёрном море</div>
+              </div>
+              <div class="animal-card" data-fact="seagull">
+                <img src="images/animal-seagull.jpg" alt="Чайка" />
+                <div class="animal-name">Чайка</div>
+                <div class="animal-tag">морская птица</div>
+              </div>
+              <div class="animal-card" data-fact="lizard">
+                <img src="images/animal-lizard.jpg" alt="Ящерица" />
+                <div class="animal-name">Ящерица</div>
+                <div class="animal-tag">любит греться</div>
+              </div>
+            </div>
+
+            <p class="story-text" style="font-size: 11.8px; margin-top: 2px;">Самое большое счастье для меня — увидеть с набережной, как в волнах Чёрного моря весело выпрыгивают дельфины-афалины!</p>
+            <div class="tap-hint">👆 Нажми на любое животное, чтобы узнать интересный факт</div>
+          </div>
+          <div class="page-num">12</div>
+        </section>
+
+        <!-- ==================== PAGE 13: CHAPTER 10 — COMPARISON ==================== -->
+        <section class="book-page" data-page="13">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill">Глава 10</span>
+            <h2 class="page-title" style="font-size: 29px;">Тамбов и Сочи: общее и разница</h2>
+
+            <div class="compare-grid">
+              <div class="compare-col tambov">
+                <h3>🌾 Тамбов</h3>
+                <ul class="compare-list">
+                  <li><span>🌻</span><span><strong>Рельеф:</strong> широкие равнины и просторные поля.</span></li>
+                  <li><span>❄️</span><span><strong>Климат:</strong> умеренный (тёплое лето, снежная зима).</span></li>
+                  <li><span>🌳</span><span><strong>Растения:</strong> берёзы, дубы, сосны, рябина, ромашки.</span></li>
+                  <li><span>🏞️</span><span><strong>Водоёмы:</strong> спокойные реки (Цна, Ворона) и озёра.</span></li>
+                </ul>
+                <img class="compare-mini-img" src="images/tambov-meadow.jpg" alt="Тамбовский луг" />
+              </div>
+
+              <div class="compare-col sochi">
+                <h3>🌴 Сочи</h3>
+                <ul class="compare-list">
+                  <li><span>⛰️</span><span><strong>Рельеф:</strong> высокие Кавказские горы и морской берег.</span></li>
+                  <li><span>☀️</span><span><strong>Климат:</strong> мягкий субтропический, зелень круглый год.</span></li>
+                  <li><span>🌺</span><span><strong>Растения:</strong> пальмы, магнолии, лавр, олеандр, кипарисы.</span></li>
+                  <li><span>🌊</span><span><strong>Водоёмы:</strong> Чёрное море, водопады и горные реки.</span></li>
+                </ul>
+                <img class="compare-mini-img" src="images/sochi-mountains.jpg" alt="Горы Сочи" />
+              </div>
+            </div>
+
+            <div class="note-box">
+              <strong>💚 Что общего?</strong> В обоих краях удивительная природа, чистый воздух, редкие животные и любимые места, которые нужно беречь!
+            </div>
+          </div>
+          <div class="page-num">13</div>
+        </section>
+
+        <!-- ==================== PAGE 14: CHAPTER 11 — FUN FACTS ==================== -->
+        <section class="book-page" data-page="14">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill">Глава 11</span>
+            <h2 class="page-title">Интересные факты 💡</h2>
+
+            <div class="facts-stack">
+              <div class="fact-card">
+                <img src="images/fact-apples.jpg" alt="Яблоки в саду" />
+                <div>
+                  <h3>🍎 О Тамбове</h3>
+                  <p>Тамбовский край славится своими яблоневыми садами! Именно здесь, в городе Мичуринске, учёный Иван Мичурин вывел сотни сортов вкусных, ароматных и морозостойких яблок и груш.</p>
+                </div>
+              </div>
+
+              <div class="fact-card sochi">
+                <img src="images/fact-sochi-park.jpg" alt="Сочинский национальный парк" />
+                <div>
+                  <h3>🌿 О Сочи</h3>
+                  <p>В Сочи находится <strong>Сочинский национальный парк</strong> и древняя Тисо-самшитовая роща. Там растут реликтовые деревья и папоротники, которые сохранились с доисторических времён!</p>
+                </div>
+              </div>
+
+              <div class="note-box" style="margin-top: 2px;">
+                <strong>🌸 Факт от Софьи про весну:</strong> В конце февраля в Сочи уже цветёт жёлтая мимоза, а в Тамбове в это время ещё лежат пушистые белые сугробы и ребята катаются на санках!
+              </div>
+            </div>
+          </div>
+          <div class="page-num">14</div>
+        </section>
+
+        <!-- ==================== PAGE 15: CHAPTER 12 — CHECK YOURSELF ==================== -->
+        <section class="book-page" data-page="15">
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <span class="chapter-pill">Глава 12</span>
+            <h2 class="page-title" style="margin-bottom: 5px;">Проверь себя ✨</h2>
+
+            <!-- 1. Questions -->
+            <div class="quiz-section">
+              <div class="quiz-heading"><span>❤️ Ответь на вопросы</span><span style="font-size:10px; color:var(--green-mid); font-weight:700;">(нажми — увидишь ответ)</span></div>
+              <ol class="q-list">
+                <li class="q-item">1. Какой город является родным краем Софьи?
+                  <div class="q-answer">✔ Город Тамбов!</div>
+                </li>
+                <li class="q-item">2. Какие природные зоны есть в Тамбовской области?
+                  <div class="q-answer">✔ Леса, цветущие луга, широкие поля и спокойные реки (Цна, Ворона).</div>
+                </li>
+                <li class="q-item">3. Какие теплолюбивые растения растут в Сочи?
+                  <div class="q-answer">✔ Пальмы, магнолии, лавр, кипарисы, эвкалипты, олеандр.</div>
+                </li>
+                <li class="q-item">4. Чем отличается природа Тамбова от природы Сочи?
+                  <div class="q-answer">✔ В Тамбове — равнины и умеренный климат, а в Сочи — горы, море и субтропики!</div>
+                </li>
+              </ol>
+            </div>
+
+            <!-- 2. Interactive Matching + Think -->
+            <div class="quiz-two-col">
+              <div class="quiz-section" style="margin-bottom:0;">
+                <div class="quiz-heading"><span>🧩 Где растёт?</span></div>
+                <div class="match-game" id="matchGame">
+                  <div class="match-row" data-answer="tambov">
+                    <span class="match-plant">🌳 Берёза</span>
+                    <div class="match-btns">
+                      <button class="match-choice" data-val="tambov">Тамбов</button>
+                      <button class="match-choice" data-val="sochi">Сочи</button>
+                    </div>
+                  </div>
+                  <div class="match-row" data-answer="sochi">
+                    <span class="match-plant">🌴 Пальма</span>
+                    <div class="match-btns">
+                      <button class="match-choice" data-val="tambov">Тамбов</button>
+                      <button class="match-choice" data-val="sochi">Сочи</button>
+                    </div>
+                  </div>
+                  <div class="match-row" data-answer="sochi">
+                    <span class="match-plant">🌿 Лавр</span>
+                    <div class="match-btns">
+                      <button class="match-choice" data-val="tambov">Тамбов</button>
+                      <button class="match-choice" data-val="sochi">Сочи</button>
+                    </div>
+                  </div>
+                  <div class="match-row" data-answer="tambov">
+                    <span class="match-plant">🍂 Дуб</span>
+                    <div class="match-btns">
+                      <button class="match-choice" data-val="tambov">Тамбов</button>
+                      <button class="match-choice" data-val="sochi">Сочи</button>
+                    </div>
+                  </div>
+                  <div class="match-row" data-answer="sochi">
+                    <span class="match-plant">🌸 Магнолия</span>
+                    <div class="match-btns">
+                      <button class="match-choice" data-val="tambov">Тамбов</button>
+                      <button class="match-choice" data-val="sochi">Сочи</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="match-score" id="matchScore">Выбери край для каждого растения!</div>
+              </div>
+
+              <div class="quiz-section" style="margin-bottom:0;">
+                <div class="quiz-heading"><span>💭 Подумай!</span></div>
+                <p style="font-size:10.3px; margin:0 0 5px; line-height:1.25;">Почему природа Тамбова и Сочи такая разная? Напиши 2 причины:</p>
+                <textarea class="think-textarea" id="thinkInput" placeholder="1. Сочи намного южнее...&#10;2. Рядом море и горы..."></textarea>
+              </div>
+            </div>
+
+            <!-- 3. Practical task -->
+            <div class="practice-box">
+              <strong>📷 Практическое задание:</strong> Собери небольшую фото-коллекцию или нарисуй любимое дерево, цветок и животное своего родного края!
+            </div>
+          </div>
+          <div class="page-num">15</div>
+        </section>
+
+        <!-- ==================== PAGE 16: SUMMARY & BACK COVER ==================== -->
+        <section class="book-page" data-page="16">
+          <svg class="leaf-deco leaf-tl" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <svg class="leaf-deco leaf-tr" viewBox="0 0 125 125"><use href="#leaf-branch"/></svg>
+          <div class="page-inner">
+            <h2 class="page-title" style="font-size: 35px; text-align:center;">Что я запомнила</h2>
+
+            <ul class="checklist">
+              <li><span class="check-icon">✅</span><span>Мой родной край — красивый город <strong>Тамбов</strong> в центре России.</span></li>
+              <li><span class="check-icon">✅</span><span>Сейчас я живу и учусь в солнечном <strong>Сочи</strong> (СОШ №12, 3 «В»).</span></li>
+              <li><span class="check-icon">✅</span><span>В Тамбове — бескрайние поля, берёзовые леса, ромашки и спокойные реки.</span></li>
+              <li><span class="check-icon">✅</span><span>В Сочи — Кавказские горы, тёплое Чёрное море, пальмы и ароматные магнолии.</span></li>
+              <li><span class="check-icon">✅</span><span>В обоих краях живут удивительные животные, которых нужно беречь!</span></li>
+            </ul>
+
+            <div class="final-bottom">
+              <div class="final-quote">
+                Я люблю свою родину —<br>Тамбов!<br>
+                <span>И мой дом сейчас —<br>Сочи! ❤️</span>
+              </div>
+
+              <div class="sofia-frame final-frame has-photo" data-slot="final" data-default="images/sofia-final.jpg" title="Нажми, чтобы заменить на своё фото Софьи">
+                <div class="sofia-frame-inner">
+                  <img class="user-photo" src="images/sofia-final.jpg" alt="Софья смотрит на закат" />
+                  <div class="frame-placeholder">
+                    <span class="frame-placeholder-icon">💛</span>
+                    <span class="frame-placeholder-text">Фото Софьи</span>
+                  </div>
+                </div>
+                <div class="sofia-frame-caption">До новых встреч! ✨</div>
+              </div>
+            </div>
+          </div>
+          <div class="page-num">16</div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== INTERACTIVE FACT MODAL ==================== -->
+  <div class="modal-backdrop" id="factModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <img class="modal-img" id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <span class="modal-badge" id="modalBadge">Тамбов</span>
+        <h3 class="modal-title" id="modalTitle">Название</h3>
+        <p class="modal-text" id="modalText"></p>
+        <div class="modal-sofia" id="modalSofia"></div>
+        <button class="btn btn-primary modal-close" id="btnCloseModal">Понятно, вернуться к книге 🌿</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
